@@ -37,6 +37,7 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run check
       - run: node scripts/verify-consumers.mjs
+      - run: node scripts/check-doc-snippets.mjs
       - run: xvfb-run -a npm test
         env:
           # Headless Firefox on GPU-less runners fails WebGL2 context
