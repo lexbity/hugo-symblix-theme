@@ -6,7 +6,9 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.60 does not support ubuntu-26.04 (current
+    # ubuntu-latest); 24.04 is its supported target and is reproducible.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         # Floor (theme's declared minimum) and current stable (the version
