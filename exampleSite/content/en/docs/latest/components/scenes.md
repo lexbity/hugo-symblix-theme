@@ -4,6 +4,8 @@ description = "Poster-first 3D and motion scene mounts with a vendored three.js 
 weight = 18
 +++
 
+*Parameter tables for the shortcodes on this page: [scene](/en/docs/latest/components/shortcode-reference/#scene) · [scene-track](/en/docs/latest/components/shortcode-reference/#scene-track).*
+
 The `scene` shortcode mounts an interactive 3D or motion scene — a WebGL
 canvas driven by the theme's vendored three.js runtime — while remaining a
 complete, static piece of content without JavaScript. The theme ships **the

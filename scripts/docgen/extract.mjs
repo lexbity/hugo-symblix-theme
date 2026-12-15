@@ -71,6 +71,24 @@ export function extractContentFrontMatter(contentDir) {
   return usage;
 }
 
+// Shortcode templates: name -> { file, text, gets:Set<string>, errorfLines:[] }.
+// `gets` are the literal `.Get "name"` parameters (positional `.Get 0` is
+// deliberately not a literal and is documented per-shortcode in the registry).
+export function extractShortcodes(shortcodesDir) {
+  const out = new Map();
+  for (const file of walkFiles(shortcodesDir, ".html")) {
+    const text = readFileSync(file, "utf8");
+    const gets = new Set();
+    for (const m of text.matchAll(/\.Get\s+"([^"]+)"/g)) gets.add(m[1]);
+    const errorfLines = text
+      .split("\n")
+      .filter((l) => l.includes("errorf") || l.includes("warnf"));
+    const name = file.split("/").pop().replace(/\.html$/, "");
+    out.set(name, { file, text, gets, errorfLines });
+  }
+  return out;
+}
+
 export function readLayoutsText(layoutsDir) {
   return walkFiles(layoutsDir)
     .map((f) => readFileSync(f, "utf8"))

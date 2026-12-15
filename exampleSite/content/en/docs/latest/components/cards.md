@@ -4,6 +4,8 @@ description = "Card layouts and inline badges for docs navigation and metadata."
 weight = 30
 +++
 
+*Parameter tables for the shortcodes on this page: [card](/en/docs/latest/components/shortcode-reference/#card) · [cards](/en/docs/latest/components/shortcode-reference/#cards).*
+
 {{< badge label="stable" variant="success" >}} {{< badge label="beta" variant="warning" >}}
 
 {{< cards >}}

@@ -4,6 +4,8 @@ description = "CSS-only front-page motion: eight hero glow variants, glyph strok
 weight = 17
 +++
 
+*Parameter tables for the shortcodes on this page: [reveal-text](/en/docs/latest/components/shortcode-reference/#reveal-text) · [hero](/en/docs/latest/components/shortcode-reference/#hero).*
+
 Everything on this page is pure CSS. No JavaScript runs, no assets load, and
 the zero-external-request contract holds. Three guarantees come first:
 

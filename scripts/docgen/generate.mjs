@@ -25,6 +25,13 @@ const TARGETS = [
   { file: "exampleSite/content/en/docs/latest/configuration.md", sections: ["siteParams"] },
   { file: "exampleSite/content/en/docs/latest/front-matter.md", sections: ["frontMatter"] },
   { file: "exampleSite/content/en/docs/latest/data-files.md", sections: ["dataFiles"] },
+  {
+    file: "exampleSite/content/en/docs/latest/components/shortcode-reference.md",
+    sections: [
+      "shortcodeMaster",
+      ...(registry.shortcodes ?? []).map((s) => `shortcode:${s.name}`),
+    ],
+  },
 ];
 
 const esc = (s) => String(s ?? "").replaceAll("|", "\\|").replaceAll("\n", " ");
@@ -72,6 +79,37 @@ const renderers = {
     }
     return parts.join("\n").trimEnd();
   },
+  shortcodeMaster() {
+    const rows = [...registry.shortcodes]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((s) => {
+        const required = s.params.filter((p) => p.required).map((p) => `\`${esc(p.name)}\``);
+        if (s.innerContent === "required") required.push("inner content");
+        return `| [\`${esc(s.name)}\`](#${esc(s.name)}) | ${esc(s.family)} | ${esc(s.innerContent)} | ${required.length ? required.join(", ") : "—"} |`;
+      });
+    return table(
+      ["Shortcode", "Family", "Inner content", "Required"],
+      rows,
+    );
+  },
+  shortcode(name) {
+    const s = registry.shortcodes.find((x) => x.name === name);
+    if (!s) throw new Error(`unknown shortcode section: ${name}`);
+    const innerLine =
+      s.innerContent === "none"
+        ? "Inner content: **none** — this shortcode renders from its parameters only."
+        : `Inner content: **${s.innerContent}** — see the example above.`;
+    if (s.params.length === 0) {
+      return `${innerLine}\n\n_No parameters._`;
+    }
+    const rows = [...s.params]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(
+        (p) =>
+          `| \`${esc(p.name)}\` | ${esc(p.type)} | ${dflt(p.default)} | ${req(p.required)} | ${esc(p.description)} |`,
+      );
+    return `${innerLine}\n\n${table(["Parameter", "Type", "Default", "Required", "Description"], rows)}`;
+  },
   partials() {
     const rows = [...registry.partials]
       .sort((a, b) => a.name.localeCompare(b.name))
@@ -112,7 +150,10 @@ function main() {
         drift++;
         continue;
       }
-      const rendered = `\n${renderers[section]()}\n`;
+      const render = section.startsWith("shortcode:")
+        ? () => renderers.shortcode(section.slice("shortcode:".length))
+        : () => renderers[section]();
+      const rendered = `\n${render()}\n`;
       if (r.content !== rendered) {
         if (checkOnly) {
           console.error(`docgen: FAIL ${target.file}: section "${section}" is out of sync with registry.json (run: node scripts/docgen/generate.mjs)`);

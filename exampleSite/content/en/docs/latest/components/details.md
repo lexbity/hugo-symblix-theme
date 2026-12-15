@@ -4,6 +4,8 @@ description = "Native disclosure blocks for optional or advanced information."
 weight = 11
 +++
 
+*Parameter tables for the shortcodes on this page: [details](/en/docs/latest/components/shortcode-reference/#details).*
+
 Use details for advanced configuration or optional notes.
 
 {{< details title="Advanced configuration" open=true >}}

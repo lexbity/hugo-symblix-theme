@@ -25,6 +25,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   extractContentFrontMatter,
+  extractShortcodes,
   extractSiteParams,
   readLayoutsText,
 } from "./docgen/extract.mjs";
@@ -50,6 +51,7 @@ const groups = {
   "front matter (registry -> templates)": [],
   "data files": [],
   partials: [],
+  shortcodes: [],
 };
 
 const fail = (group, msg) => groups[group].push(msg);
@@ -135,6 +137,74 @@ function main() {
     }
   }
 
+  // --- shortcodes (Phase 7): files <-> registry, literals, errorf-required ---
+  const shortcodes = extractShortcodes(join(repoRoot, "layouts", "shortcodes"));
+  const regShort = new Map((registry.shortcodes ?? []).map((s) => [s.name, s]));
+  for (const name of shortcodes.keys()) {
+    if (!regShort.has(name)) {
+      fail("shortcodes", `layouts/shortcodes/${name}.html has no registry entry`);
+    }
+  }
+  for (const name of regShort.keys()) {
+    if (!shortcodes.has(name)) {
+      fail("shortcodes", `registry shortcode "${name}" has no layouts/shortcodes/${name}.html`);
+    }
+  }
+  // Required-ness declared by errorf/warnf text in the template itself:
+  // "requires <param>", "<param> is required", "pass src or youtube" (XOR —
+  // neither is individually required), "requires a command body" and
+  // "inner text is required" (inner content instead of a parameter).
+  const errorfRequiredParams = (lines) => {
+    const names = new Set();
+    for (const line of lines) {
+      // `requires <name> (` / `requires <name>:` only — prose like
+      // "ratio requires two positive numbers" must not capture "two".
+      for (const m of line.matchAll(/requires ([a-z][a-z0-9]*)(?:\s*\(|:)/g)) {
+        if (m[1] !== "a") names.add(m[1]);
+      }
+      for (const m of line.matchAll(/([a-z][a-z0-9]*) is required/g)) {
+        names.add(m[1]);
+      }
+    }
+    return names;
+  };
+  for (const [name, entry] of regShort) {
+    const tpl = shortcodes.get(name);
+    if (!tpl) continue;
+    const regParams = new Map(entry.params.map((p) => [p.name, p]));
+    for (const g of tpl.gets) {
+      if (!regParams.has(g)) {
+        fail("shortcodes", `${name}: template reads .Get "${g}" but registry has no such parameter`);
+      }
+    }
+    for (const p of entry.params) {
+      if (!tpl.gets.has(p.name)) {
+        fail("shortcodes", `${name}: registry parameter "${p.name}" is never read via .Get "${p.name}"`);
+      }
+    }
+    const declared = errorfRequiredParams(tpl.errorfLines);
+    for (const dn of declared) {
+      if (dn === "inner" || dn === "text") continue;
+      const rp = regParams.get(dn);
+      if (!rp) {
+        fail("shortcodes", `${name}: template errorf/warnf requires "${dn}" but registry has no such parameter`);
+      } else if (!rp.required) {
+        fail("shortcodes", `${name}: template requires "${dn}" but registry marks it optional`);
+      }
+    }
+    for (const p of entry.params) {
+      if (p.required && !declared.has(p.name)) {
+        fail("shortcodes", `${name}: registry marks "${p.name}" required but no errorf/warnf in the template declares it`);
+      }
+    }
+    const innerDeclared = tpl.errorfLines.some(
+      (l) => l.includes("inner text is required") || l.includes("requires a command body"),
+    );
+    if (innerDeclared && entry.innerContent !== "required") {
+      fail("shortcodes", `${name}: template errorf requires inner content but registry innerContent is "${entry.innerContent}"`);
+    }
+  }
+
   // --- report ---
   let total = 0;
   for (const [group, msgs] of Object.entries(groups)) {
@@ -151,7 +221,7 @@ function main() {
     process.exit(1);
   }
   console.log(
-    `\ncheck-doc-coverage: registry covers ${extracted.length} extracted site params, ${contentUsage.size} content front-matter keys, ${registry.dataFiles.length} data files, ${registry.partials.length} partials.`,
+    `\ncheck-doc-coverage: registry covers ${extracted.length} extracted site params, ${contentUsage.size} content front-matter keys, ${registry.dataFiles.length} data files, ${registry.partials.length} partials, ${(registry.shortcodes ?? []).length} shortcodes.`,
   );
 }
 

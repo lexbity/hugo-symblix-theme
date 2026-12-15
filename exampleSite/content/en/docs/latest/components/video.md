@@ -4,6 +4,8 @@ description = "Embedded playback for self-hosted clips and YouTube, without thir
 weight = 16
 +++
 
+*Parameter tables for the shortcodes on this page: [video](/en/docs/latest/components/shortcode-reference/#video).*
+
 The `video` shortcode embeds videos that play inside the page. Self-hosted
 sources use a native `<video>` element that works without JavaScript. YouTube
 sources use a static facade that loads the privacy-enhanced nocookie player
