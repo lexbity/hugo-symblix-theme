@@ -26,6 +26,10 @@ const TARGETS = [
   { file: "exampleSite/content/en/docs/latest/front-matter.md", sections: ["frontMatter"] },
   { file: "exampleSite/content/en/docs/latest/data-files.md", sections: ["dataFiles"] },
   {
+    file: "exampleSite/content/en/docs/latest/customization.md",
+    sections: ["cssImports", "cssTokens", "partials"],
+  },
+  {
     file: "exampleSite/content/en/docs/latest/components/shortcode-reference.md",
     sections: [
       "shortcodeMaster",
@@ -109,6 +113,33 @@ const renderers = {
           `| \`${esc(p.name)}\` | ${esc(p.type)} | ${dflt(p.default)} | ${req(p.required)} | ${esc(p.description)} |`,
       );
     return `${innerLine}\n\n${table(["Parameter", "Type", "Default", "Required", "Description"], rows)}`;
+  },
+  cssImports() {
+    const css = readFileSync(join(repoRoot, "assets/css/input.css"), "utf8");
+    const lines = css
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l.startsWith("@import") || l.startsWith("@source"));
+    return "```css\n" + lines.join("\n") + "\n```";
+  },
+  cssTokens() {
+    const files = ["assets/css/theme.css", "assets/css/presets.css"];
+    const definedIn = new Map();
+    for (const f of files) {
+      const text = readFileSync(join(repoRoot, f), "utf8");
+      for (const m of text.matchAll(/^\s*(--docs-[a-z0-9-]+)\s*:/gm)) {
+        if (!definedIn.has(m[1])) definedIn.set(m[1], new Set());
+        definedIn.get(m[1]).add(f.split("/").pop());
+      }
+    }
+    const descriptions = registry.cssTokenDescriptions ?? {};
+    const rows = [...definedIn.keys()]
+      .sort()
+      .map(
+        (name) =>
+          `| \`${name}\` | ${[...definedIn.get(name)].sort().join(", ")} | ${esc(descriptions[name] ?? "—")} |`,
+      );
+    return table(["Custom property", "Defined in", "Description"], rows);
   },
   partials() {
     const rows = [...registry.partials]

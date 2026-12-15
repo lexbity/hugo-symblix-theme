@@ -35,7 +35,7 @@ versions:
     archived: true
 ```
 
-The `id` must match the folder name under the docs root (in every language). `weight` controls the ordering in the version switcher.
+The `id` must match the folder name under the docs root in every language that carries that version tree (translated trees only need the current version — see *Translations and archived versions* below). `weight` controls the ordering in the version switcher.
 
 ## Release workflow
 
