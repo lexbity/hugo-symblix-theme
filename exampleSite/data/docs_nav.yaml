@@ -15,8 +15,12 @@ items:
         page: /en/docs/latest/user-guide/writing-your-docs/
       - title: Configuration
         page: /en/docs/latest/user-guide/configuration/
+      - title: Front Matter
+        page: /en/docs/latest/front-matter/
       - title: Navigation
         page: /en/docs/latest/navigation/
+      - title: Data Files
+        page: /en/docs/latest/data-files/
       - title: Versioning
         page: /en/docs/latest/versioning/
       - title: Multilingual

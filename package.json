@@ -18,7 +18,9 @@
     "capture:images": "node scripts/capture-theme-images.mjs",
     "preflight:themes": "node scripts/preflight-themes-site.mjs",
     "release:check": "node scripts/release-check.mjs",
-    "check:snippets": "node scripts/check-doc-snippets.mjs"
+    "check:snippets": "node scripts/check-doc-snippets.mjs",
+    "docgen": "node scripts/docgen/generate.mjs",
+    "check:coverage": "node scripts/check-doc-coverage.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.4",

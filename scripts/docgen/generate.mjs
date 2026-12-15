@@ -1,0 +1,135 @@
+#!/usr/bin/env node
+// Generate reference tables from scripts/docgen/registry.json into the
+// example-site docs (SYMBLIX-THEMES-001 Phase 6, FR-9/D-3).
+//
+// Generated regions are delimited by:
+//   <!-- docgen:<section>:start --> ... <!-- docgen:<section>:end -->
+// Hand-edits inside a region are overwritten by a normal run and detected
+// by --check. Output is deterministic: stable sort by name, LF, no timestamps.
+//
+// Usage:
+//   node scripts/docgen/generate.mjs           rewrite regions in place
+//   node scripts/docgen/generate.mjs --check   exit 1 if any region drifts
+//
+// Exit codes: 0 = ok/in sync, 1 = drift or missing markers, 2 = environment.
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(here, "../..");
+const registry = JSON.parse(readFileSync(join(here, "registry.json"), "utf8"));
+
+const TARGETS = [
+  { file: "exampleSite/content/en/docs/latest/configuration.md", sections: ["siteParams"] },
+  { file: "exampleSite/content/en/docs/latest/front-matter.md", sections: ["frontMatter"] },
+  { file: "exampleSite/content/en/docs/latest/data-files.md", sections: ["dataFiles"] },
+];
+
+const esc = (s) => String(s ?? "").replaceAll("|", "\\|").replaceAll("\n", " ");
+const req = (b) => (b ? "yes" : "—");
+const dflt = (v) => (v === null || v === undefined || v === "" ? "—" : esc(v));
+
+function table(headers, rows) {
+  return [
+    `| ${headers.join(" | ")} |`,
+    `| ${headers.map(() => "---").join(" | ")} |`,
+    ...rows,
+  ].join("\n");
+}
+
+const renderers = {
+  siteParams() {
+    const rows = [...registry.siteParams]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(
+        (e) =>
+          `| \`params.${esc(e.name)}\` | ${esc(e.type)} | ${dflt(e.default)} | ${req(e.required)} | ${esc(e.description)} |`,
+      );
+    return table(["Parameter", "Type", "Default", "Required", "Description"], rows);
+  },
+  frontMatter() {
+    const rows = [...registry.frontMatter]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(
+        (e) =>
+          `| \`${esc(e.name)}\` | ${esc(e.type)} | ${dflt(e.default)} | ${req(e.required)} | ${esc(e.description)} |`,
+      );
+    return table(["Key", "Type", "Default", "Required", "Description"], rows);
+  },
+  dataFiles() {
+    const parts = [];
+    for (const f of registry.dataFiles) {
+      parts.push(`### \`${f.file}\``);
+      parts.push(esc(f.description));
+      const rows = f.fields.map(
+        (e) =>
+          `| \`${esc(e.name)}\` | ${esc(e.type)} | ${req(e.required)} | ${esc(e.description)} |`,
+      );
+      parts.push(table(["Field", "Type", "Required", "Description"], rows));
+      parts.push("");
+    }
+    return parts.join("\n").trimEnd();
+  },
+  partials() {
+    const rows = [...registry.partials]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(
+        (e) =>
+          `| \`partials/${esc(e.name)}\` | \`layouts/partials/${esc(e.path.replace(/^layouts\/partials\//, ""))}\` | ${esc(e.description)} |`,
+      );
+    return table(["Partial", "Override at", "Description"], rows);
+  },
+};
+
+function region(text, section, file) {
+  const start = `<!-- docgen:${section}:start -->`;
+  const end = `<!-- docgen:${section}:end -->`;
+  const s = text.indexOf(start);
+  const e = text.indexOf(end);
+  if (s === -1 || e === -1 || e < s) return null;
+  return { start: s + start.length, end: e, content: text.slice(s + start.length, e), startMark: start, endMark: end };
+}
+
+function main() {
+  const checkOnly = process.argv.includes("--check");
+  let drift = 0;
+
+  for (const target of TARGETS) {
+    const path = join(repoRoot, target.file);
+    let text;
+    try {
+      text = readFileSync(path, "utf8");
+    } catch {
+      console.error(`docgen: target not found: ${target.file} (create the page with markers first)`);
+      process.exit(2);
+    }
+    for (const section of target.sections) {
+      const r = region(text, section, target.file);
+      if (!r) {
+        console.error(`docgen: FAIL ${target.file}: missing markers for section "${section}"`);
+        drift++;
+        continue;
+      }
+      const rendered = `\n${renderers[section]()}\n`;
+      if (r.content !== rendered) {
+        if (checkOnly) {
+          console.error(`docgen: FAIL ${target.file}: section "${section}" is out of sync with registry.json (run: node scripts/docgen/generate.mjs)`);
+          drift++;
+        } else {
+          text = text.slice(0, r.start) + rendered + text.slice(r.end);
+          console.log(`docgen: regenerated "${section}" in ${target.file}`);
+        }
+      } else if (!checkOnly) {
+        console.log(`docgen: "${section}" in ${target.file} already in sync`);
+      }
+    }
+    if (!checkOnly) writeFileSync(path, text);
+  }
+
+  if (drift > 0) process.exit(1);
+  console.log(checkOnly ? "docgen: all generated regions in sync." : "docgen: done.");
+}
+
+main();
