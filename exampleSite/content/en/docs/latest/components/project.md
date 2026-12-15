@@ -94,4 +94,4 @@ With JavaScript enabled, rows whose platform matches the visitor's system gain a
 
 ## Placeholder URLs
 
-The release and download URLs in the demos use `https://github.com/lex/hugo-theme-symblix/...` as placeholders. Replace them with the real release URLs for your project — the release tag, asset names, and checksum path must point at artifacts your release process actually publishes.
+The release and download URLs in the demos point at this theme's own releases (`https://github.com/lexbity/hugo-symblix-theme/...`) as working examples. For your project, replace them with your real release URLs — the release tag, asset names, and checksum path must point at artifacts your release process actually publishes.

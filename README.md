@@ -174,14 +174,7 @@ The one opt-in exception is the `video` shortcode's YouTube facade: page load st
 
 ## Content Security Policy
 
-The theme emits exactly two inline bootstrap scripts (both wrapped in try/catch, parse-time only):
-
-1. Theme preference restore in `head.html` (existing).
-2. Sidebar pre-paint opener in `scripts.html` (D-09).
-
-Other enhancements use deferred external scripts. Scene pages additionally emit
-a small deferred motion bootstrap, which injects the fingerprinted heavy module
-with SRI only after admission. No inline JavaScript is added for scenes. Strict-CSP sites must hash-allowlist the two snippets (hashes change when edited — documented as a maintenance note) or relax to `'unsafe-inline'` for bootstrap only.
+The theme emits exactly two inline bootstrap scripts (both wrapped in try/catch, parse-time only); everything else is deferred same-origin files. Strict-CSP sites must hash-allowlist those two snippets (hashes change when edited) or relax to `'unsafe-inline'` for bootstrap only. Full details: [Deployment — Content Security Policy](https://symblix.lexbytes.org/en/docs/latest/deployment/#content-security-policy).
 
 ## License
 

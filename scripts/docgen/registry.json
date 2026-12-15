@@ -163,5 +163,24 @@
     { "name": "video", "family": "media", "innerContent": "none", "params": [{ "name": "src", "type": "string", "default": "\"\"", "required": false, "description": "Self-hosted media URL/path. Exactly one of `src`/`youtube` (warns otherwise; `src` wins if both given)." }, { "name": "youtube", "type": "string", "default": "\"\"", "required": false, "description": "YouTube video ID for the click-to-load nocookie facade. Exactly one of `src`/`youtube`." }, { "name": "poster", "type": "string", "default": "\"\"", "required": false, "description": "Poster image (self-hosted thumbnail or facade background)." }, { "name": "title", "type": "string", "default": "\"\"", "required": true, "description": "Accessible name. Required (warns and falls back to \"Video\" when omitted)." }, { "name": "caption", "type": "string", "default": "\"\"", "required": false, "description": "Markdown caption under the player." }, { "name": "duration", "type": "string", "default": "\"\"", "required": false, "description": "Runtime label shown on the facade (e.g. `10:34`)." }, { "name": "class", "type": "string", "default": "\"\"", "required": false, "description": "Extra CSS class(es) appended to the component's classes." }, { "name": "type", "type": "string", "default": "\"\"", "required": false, "description": "MIME type override for self-hosted `src`." }] },
     { "name": "warning", "family": "alerts", "innerContent": "required", "params": [] }
   ]
+,
+  "cssTokenDescriptions": {
+    "--docs-bg": "Page background (preset).",
+    "--docs-surface": "Card/panel background (preset).",
+    "--docs-surface-2": "Raised/secondary surface (preset).",
+    "--docs-text": "Primary text color (preset).",
+    "--docs-muted": "Secondary/muted text color (preset).",
+    "--docs-border": "Border color (preset).",
+    "--docs-accent": "Accent color: links, highlights, focus (preset).",
+    "--docs-code-bg": "Code block background (preset).",
+    "--docs-font-body": "Body font stack (bundled Inter first).",
+    "--docs-font-mono": "Monospace font stack (bundled JetBrains Mono first).",
+    "--docs-sidebar-width": "Docs sidebar width.",
+    "--docs-content-width": "Maximum reading-column width.",
+    "--docs-toc-width": "Right table-of-contents column width.",
+    "--docs-component-radius": "Corner radius scale for components (visual preset).",
+    "--docs-focus-ring": "Focus outline color.",
+    "--docs-shadow": "Card/popover shadow."
+  }
 
 }

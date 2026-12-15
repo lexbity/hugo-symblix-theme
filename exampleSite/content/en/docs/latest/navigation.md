@@ -28,7 +28,7 @@ Automatic navigation is the default because it keeps authoring close to content.
 
 ## Manual navigation
 
-When you need an explicit sidebar order, use `data/docs_nav.yaml`. The example site keeps a manual tree so it can demonstrate the override path without changing the content structure.
+Manual navigation is an **opt-in override**, not a requirement: it applies only when you set `params.docs.nav.mode = "manual"` (the default `auto` ignores `data/docs_nav.yaml` entirely, so an unused data file is harmless but inert). When you need an explicit sidebar order, set that mode and use `data/docs_nav.yaml` — the schema is in [Data Files](/en/docs/latest/data-files/). The example site keeps a manual tree so it can demonstrate the override path without changing the content structure.
 
 {{< section-map root="/en/docs/latest/" title="Documentation tree" depth="3" showDescriptions="true" />}}
 

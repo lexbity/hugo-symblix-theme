@@ -29,6 +29,12 @@ items:
         page: /en/docs/latest/search/
       - title: Customization
         page: /en/docs/latest/customization/
+      - title: Deployment
+        page: /en/docs/latest/deployment/
+      - title: Troubleshooting
+        page: /en/docs/latest/troubleshooting/
+      - title: Credits
+        page: /en/docs/latest/credits/
       - title: External Project
         url: https://example.com/docs
         external: true
