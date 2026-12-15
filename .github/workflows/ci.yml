@@ -36,4 +36,9 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run check
       - run: node scripts/verify-consumers.mjs
-      - run: npm test
+      - run: xvfb-run -a npm test
+        env:
+          # Headless Firefox on GPU-less runners fails WebGL2 context
+          # creation; a virtual display + forced software GL is the
+          # standard remedy. Chromium/WebKit are unaffected.
+          LIBGL_ALWAYS_SOFTWARE: "1"
