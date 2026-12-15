@@ -10,6 +10,7 @@ jobs:
     # ubuntu-latest); 24.04 is its supported target and is reproducible.
     runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         # Floor (theme's declared minimum) and current stable (the version
         # the themes.gohugo.io builder builds with). Bracketing, not sampling.
