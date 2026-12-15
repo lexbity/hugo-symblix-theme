@@ -1054,10 +1054,16 @@ test.describe("Integration & Polish (Phase 7)", () => {
   });
 
   test("README.md has Presets section", () => {
+    // Phase 4 (SYMBLIX-THEMES-001): the README no longer carries a dedicated
+    // Presets section — detail lives in components/presets.md. The README
+    // contract is now a Highlights bullet naming the seven presets and
+    // linking the live presets documentation.
     const content = readFileSync(readmePath, "utf-8");
-    expect(content).toContain("Presets (Visual Identity)");
-    expect(content).toContain("Color Presets");
-    expect(content).toContain("Bundled Typography");
+    expect(content).toContain("Presets");
+    expect(content).toContain("seven swappable color presets");
+    expect(content).toContain(
+      "https://symblix.lexbytes.org/en/docs/latest/components/presets/",
+    );
   });
 
   test("migration-notes.md has Visual Identity entry", () => {
