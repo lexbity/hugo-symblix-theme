@@ -28,6 +28,7 @@
     "tailwindcss": "^4.3.0"
   },
   "overrides": {
+    "playwright-core": "^1.60.0",
     "eslint": {
       "minimatch": "11.0.1",
       "@eslint/config-array": {
