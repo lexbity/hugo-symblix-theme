@@ -21,7 +21,7 @@ A Hugo documentation theme for structured, navigable, versioned, multilingual te
 
 ## Requirements
 
-- Hugo (extended) — the template floor is 0.158; the optional Tailwind source build needs 0.161+.
+- Hugo (extended) — the template floor is 0.166 (the optional Tailwind source build's 0.161+ requirement is subsumed by the floor).
 - A top-level docs section (`content/<lang>/docs/…` by default, configurable via `params.docs.root`). Versioning features additionally read `data/docs_versions.yaml`; see the [Versioning](#example-site) docs page in the example site for the full model.
 - With `defaultContentLanguageInSubdir = true`, Hugo renders the themed 404 per language (`/en/404.html`, …). Hosts that serve a single root 404 (GitHub Pages) should point their 404 setting at the default language's `404.html`.
 

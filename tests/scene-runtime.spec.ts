@@ -336,9 +336,15 @@ test.describe("signals (P4)", () => {
     expect(Math.abs(mirror - mid.scroll.progress)).toBeLessThan(0.002);
 
     // At rest (still live at the midpoint), velocity decays to zero.
-    await page.waitForTimeout(300);
-    const rest = await firstHost(page);
-    expect(Math.abs(rest.scroll.velocity)).toBeLessThan(0.001);
+    // Poll instead of a fixed sleep: decay is frame-driven, and under CI
+    // load 300ms of wall-clock frames may not be enough (observed 0.009
+    // residual on a loaded runner). The threshold itself is unchanged.
+    await expect
+      .poll(
+        async () => Math.abs((await firstHost(page)).scroll.velocity),
+        { timeout: 3000 },
+      )
+      .toBeLessThan(0.001);
 
     // Scrolling to the top exits the mount through the bottom of the
     // viewport: the last computed progress is 0.000 (exit boundary).

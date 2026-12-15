@@ -1,9 +1,10 @@
-name = "hugo-theme-symblix"
+name = "Symblix"
 license = "MIT"
 licenselink = "https://opensource.org/licenses/MIT"
-description = "A Hugo documentation theme for versioned, multilingual software project docs with a no-JavaScript baseline, server-side syntax highlighting, and static-first search."
+description = "A Hugo documentation theme for versioned, multilingual docs with a no-JavaScript baseline, server-side syntax highlighting, and static-first search."
 homepage = "https://github.com/lexbity/hugo-symblix-theme"
-tags = ["documentation", "docs", "hugo", "multilingual", "versioned", "search"]
+demosite = "https://symblix.lexbytes.org/"
+tags = ["docs", "multilingual", "dark mode"]
 features = [
   "No-JS baseline",
   "Version-aware docs for software releases",
@@ -12,10 +13,9 @@ features = [
   "Server-side Chroma syntax highlighting",
   "Copy-to-clipboard code blocks",
   "Pre-built CSS with optional Tailwind source build",
-  "Structured content tree",
 ]
-min_version = "0.158.0"
+min_version = "0.166.0"
 
 [author]
 name = "Lex"
-homepage = "https://example.com"
+homepage = "https://github.com/lexbity"

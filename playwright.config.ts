@@ -28,7 +28,21 @@ export default defineConfig({
     },
     {
       name: "firefox-smoke",
-      use: { ...devices["Desktop Firefox"] },
+      use: {
+        ...devices["Desktop Firefox"],
+        // Headless Firefox on CI runners has no GPU: force the software
+        // WebGL/renderer path or WebGL2 context creation fails and every
+        // scene spec collapses to webgl-unavailable (Chromium/WebKit are
+        // unaffected). Local desktop Firefox ignores these harmlessly.
+        launchOptions: {
+          firefoxUserPrefs: {
+            "webgl.force-enabled": true,
+            "gfx.webrender.software": true,
+            "gfx.canvas.accelerated": false,
+            "layers.acceleration.force-enabled": false,
+          },
+        },
+      },
       testMatch: [
         /scene-loader\.spec\.ts/,
         /scene-presentation\.spec\.ts/,

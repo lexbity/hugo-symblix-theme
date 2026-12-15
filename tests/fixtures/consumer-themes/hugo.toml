@@ -1,0 +1,22 @@
+baseURL = "https://example.org/"
+title = "My Docs"
+theme = "hugo-theme-symblix"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+
+[languages.en]
+label = "English"
+locale = "en-US"
+direction = "ltr"
+weight = 1
+contentDir = "content/en"
+
+[taxonomies]
+tag = "tags"
+
+[params.docs]
+root = "docs"
+rightToc = true
+
+[outputs]
+home = ["HTML", "RSS", "SearchIndex"]

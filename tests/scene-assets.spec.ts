@@ -434,7 +434,12 @@ test.describe("asset manifest build contract", () => {
       expect(paths.filter((p) => p.startsWith("/project/models/instrument."))).toHaveLength(1);
       expect(broken, `broken motion references: ${broken.join(", ")}`).toEqual([]);
     } finally {
-      if (server) await new Promise<void>((resolve) => server.close(() => resolve()));
+      if (server) {
+        // Chromium keep-alive sockets would otherwise hold server.close()
+        // open past the test timeout (observed 30s timeouts in CI).
+        server.closeAllConnections?.();
+        await new Promise<void>((resolve) => server.close(() => resolve()));
+      }
       cleanup(site);
     }
   });
