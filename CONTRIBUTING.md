@@ -7,7 +7,8 @@
   current stable Hugo.
 - Go (required for Hugo Module consumers and for
   `scripts/verify-consumers.mjs` / `scripts/preflight-themes-site.mjs`).
-- Node.js 20+ (`npm ci` for Tailwind source builds, diagrams, and tests).
+- Node.js 22+ (`npm ci` for Tailwind source builds, diagrams, and tests;
+  locked dependencies require ≥22.12).
 
 ## Development loop
 
