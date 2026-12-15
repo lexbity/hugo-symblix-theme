@@ -6,6 +6,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-16
+
+Patch release carrying the completed publication documentation set, cut as
+the submission snapshot for themes.gohugo.io.
+
+### Added
+
+- Installation page (Hugo Module + `themes/` methods, verbatim tested
+  configs) and an external-site quickstart rewriting Getting Started.
+- Generated reference documentation guarded by CI coverage gates:
+  site parameters, front matter, data-file schemas, CSS custom tokens,
+  and a complete shortcode reference for all 46 shortcodes.
+- Customization expansion (generated CSS import/token/partial regions,
+  chrome and footer documentation), multilingual how-to, deployment
+  guide with consolidated CSP, troubleshooting page (every entry
+  reproduced before writing), and credits page.
+
+### Changed
+
+- Author attribution aligned across `theme.toml` and `LICENSE`
+  (Prestin Liu).
+- CI hardened: runner pinned to ubuntu-26.04 with Playwright ^1.66.0,
+  Node 22, software-WebGL Firefox under xvfb.
+
 ## [0.1.0] - 2026-12-15
 
 First tagged public release, prepared for submission to
@@ -44,5 +68,6 @@ will be marked **BREAKING** in this file.
   Hugo Module and `themes/` installs run in CI
   (`scripts/verify-consumers.mjs`).
 
-[Unreleased]: https://github.com/lexbity/hugo-symblix-theme/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/lexbity/hugo-symblix-theme/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/lexbity/hugo-symblix-theme/releases/tag/v0.1.1
 [0.1.0]: https://github.com/lexbity/hugo-symblix-theme/releases/tag/v0.1.0
