@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "comment": "Normative consumer contract for the Symblix theme (SYMBLIX-THEMES-001 Phase 6). Reference tables in the example-site docs are GENERATED from this file (scripts/docgen/generate.mjs) — never hand-edit generated regions. scripts/check-doc-coverage.mjs proves templates/content stay in sync with these entries. Every default was mined from the cited template source (field `source`); zero-dependency JSON by design (D-3).",
+  "siteParams": [
+    { "name": "docs.root", "type": "string", "default": "\"docs\"", "since": null, "required": false, "description": "Name of the top-level docs section under each language's content directory.", "source": "layouts/docs/all-pages.html:3" },
+    { "name": "docs.rightToc", "type": "bool", "default": "true", "since": null, "required": false, "description": "Show the right-hand \"On this page\" table of contents. Per-page front matter `rightToc`/`toc` overrides it.", "source": "layouts/partials/docs/toc.html:1" },
+    { "name": "docs.favicon", "type": "string (path)", "default": "theme favicon.svg (accent-templated)", "since": null, "required": false, "description": "Favicon URL/path overriding the shipped preset-accented `favicon.svg`.", "source": "layouts/partials/head.html:9" },
+    { "name": "docs.logo", "type": "string (path)", "default": "none (site-title wordmark)", "since": null, "required": false, "description": "Logo image shown in header/footer brand instead of the text wordmark.", "source": "layouts/partials/docs/sidebar.html:18" },
+    { "name": "docs.logoAlt", "type": "string", "default": "site title", "since": null, "required": false, "description": "Alt text / wordmark text when `docs.logo` is unset (falls back to the site title).", "example": "\"My Project\"", "source": "layouts/partials/docs/logo.html:2" },
+    { "name": "docs.nav.mode", "type": "string ∈ {auto, manual}", "default": "\"auto\"", "since": null, "required": false, "description": "Sidebar navigation source: content tree (`auto`) or a curated data file (`manual`).", "source": "layouts/partials/docs/sidebar.html:3" },
+    { "name": "docs.nav.data", "type": "string", "default": "\"docs_nav\"", "since": null, "required": false, "description": "Data file name (without extension) for manual navigation; per-version files append `_<versionId>`.", "source": "layouts/partials/docs/manual-nav.html:3" },
+    { "name": "docs.components.reference.headingLevel", "type": "int", "default": "3", "since": null, "required": false, "description": "Heading level used by reference-family shortcodes (`param`, `property`, …).", "source": "layouts/shortcodes/param.html:14" },
+    { "name": "docs.components.reference.showLifecycleBadges", "type": "bool", "default": "true", "since": null, "required": false, "description": "Render since/deprecated/removed/experimental badges in reference entries.", "source": "layouts/shortcodes/param.html:15" },
+    { "name": "docs.validation.showAuthorWarnings", "type": "bool", "default": "false", "since": null, "required": false, "description": "Emit author-facing build warnings (e.g. figure without alt text).", "source": "layouts/shortcodes/figure.html:12" },
+    { "name": "docs.tailwindSource", "type": "bool", "default": "false", "since": null, "required": false, "description": "Build CSS from the Tailwind source layers instead of the committed pre-built stylesheet. Development-only; requires the Tailwind CLI in `[security.exec]`.", "source": "layouts/partials/head.html:173" },
+    { "name": "docs.frontPage.chrome", "type": "string ∈ {topbar, rail}", "default": "\"topbar\"", "since": null, "required": false, "description": "Front-page chrome layout chosen by the site developer (not user-switchable): header bar or icon rail.", "source": "layouts/index.html:7" },
+    { "name": "docs.mermaid.enforce", "type": "bool", "default": "false", "since": null, "required": false, "description": "Warn at build time when a mermaid block has no pre-rendered diagram (fails `--panicOnWarning` builds).", "source": "layouts/_default/_markup/render-codeblock-mermaid.html:38" },
+    { "name": "docs.motion.viewTransitions", "type": "bool", "default": "false", "since": null, "required": false, "description": "Opt in to cross-document view transitions where the browser supports them (inert elsewhere; no-JS behavior unchanged).", "source": "layouts/partials/head.html:120" },
+    { "name": "docs.versions.keepLive", "type": "int", "default": "1", "since": null, "required": false, "description": "How many newest versions are not force-marked archived by derivation (data-file `archived` still wins per version).", "source": "layouts/partials/docs/helpers/versions.html:51" },
+    { "name": "docs.versions.noindexArchived", "type": "bool", "default": "false", "since": null, "required": false, "description": "Add `noindex` to archived versions and exclude them from sitemap and search index.", "source": "layouts/index.searchindex.json:9" },
+    { "name": "docs.versions.warnUnresolved", "type": "bool", "default": "false", "description": "Warn when the version switcher cannot find a page equivalent and falls back to the version root. Useful as a lint pass; noisy by design.", "since": null, "required": false, "source": "layouts/partials/docs/helpers/equivalent-page.html:29" },
+    { "name": "docs.social", "type": "list of {name, url, icon?}", "default": "[]", "since": null, "required": false, "description": "Social/profile links rendered with `rel=\"me\"` in header/footer. `icon` selects a shipped glyph, falling back to the lowercased name.", "example": "[[params.docs.social]] name=\"GitHub\" url=\"https://github.com/you/project\"", "source": "layouts/partials/docs/site-footer.html:9" },
+    { "name": "docs.footer", "type": "map", "default": "{}", "since": null, "required": false, "description": "Footer configuration; see the `docs.footer.*` entries. The expanded link tier renders only when `description` or `columns` is set.", "source": "layouts/partials/docs/site-footer.html:8" },
+    { "name": "docs.footer.description", "type": "string (markdown)", "default": "none", "since": null, "required": false, "description": "Brand-column description text in the expanded footer.", "source": "layouts/partials/docs/site-footer.html:23" },
+    { "name": "docs.footer.columns", "type": "list of {title, menu}", "default": "[]", "since": null, "required": false, "description": "One footer column per entry, each rendering the named Hugo menu (defined per language).", "source": "layouts/partials/docs/site-footer.html:10" },
+    { "name": "docs.footer.copyright", "type": "string", "default": "site title", "since": null, "required": false, "description": "Copyright holder line in the footer meta tier.", "source": "layouts/partials/docs/site-footer.html:11" },
+    { "name": "docs.footer.licenseURL", "type": "string (URL)", "default": "none (line omitted)", "since": null, "required": false, "description": "License link shown next to the copyright line when set.", "source": "layouts/partials/docs/site-footer.html:52" },
+    { "name": "docs.footer.licenseLabel", "type": "string", "default": "\"License\" (localized)", "since": null, "required": false, "description": "Link text for `docs.footer.licenseURL`.", "source": "layouts/partials/docs/site-footer.html:53" },
+    { "name": "docs.footer.poweredBy", "type": "bool", "default": "false", "since": null, "required": false, "description": "Render the \"Powered by Hugo\" line in the footer meta tier.", "source": "layouts/partials/docs/site-footer.html:57" },
+    { "name": "docs.theme", "type": "map", "default": "{}", "since": null, "required": false, "description": "Visual identity configuration; see the `docs.theme.*` entries.", "source": "layouts/partials/docs/helpers/validate-theme-config.html:13" },
+    { "name": "docs.theme.preset", "type": "string (preset ID)", "default": "\"symblix-light\"", "since": null, "required": false, "description": "Default color preset ID from `data/docs_presets.yaml` (theme-shipped or site-defined). Unknown IDs warn and fall back to `symblix-light`.", "source": "layouts/partials/docs/helpers/presets.html:45" },
+    { "name": "docs.theme.availablePresets", "type": "list of string (preset IDs)", "default": "all defined presets", "since": null, "required": false, "description": "Subset of presets offered in the switcher. The default preset must be in this list (validated).", "source": "layouts/partials/docs/helpers/presets.html:48" },
+    { "name": "docs.theme.presets", "type": "list of preset maps", "default": "[]", "since": null, "required": false, "description": "Inline preset definitions in config, merged with `data/docs_presets.yaml` presets (same schema).", "source": "layouts/partials/docs/helpers/presets.html:29" },
+    { "name": "docs.theme.visualPreset", "type": "string ∈ {minimal, rounded, high-contrast}", "default": "\"minimal\"", "since": null, "required": false, "description": "Shape variant for the chrome (corners/contrast), independent of the color preset.", "source": "layouts/partials/docs/helpers/validate-theme-config.html:140" },
+    { "name": "docs.theme.density", "type": "string ∈ {comfortable, compact, dense}", "default": "\"comfortable\"", "since": null, "required": false, "description": "Spacing density for callouts and code blocks.", "source": "layouts/partials/docs/helpers/validate-theme-config.html:38" },
+    { "name": "docs.theme.fonts", "type": "map {body?, mono?}", "default": "{}", "since": null, "required": false, "description": "Font-stack overrides applied after the stylesheet; bundled Inter/JetBrains Mono remain first choice unless replaced.", "source": "layouts/partials/head.html:192" },
+    { "name": "docs.theme.colors", "type": "map {accent?, light?, dark?}", "default": "{}", "since": null, "required": false, "description": "Legacy direct color overrides (hex-validated). Prefer preset definitions for new sites.", "source": "layouts/partials/docs/helpers/validate-theme-config.html:36" },
+    { "name": "features.themeSwitcher", "type": "bool", "default": "false", "since": null, "required": false, "description": "Render the preset/light-dark switcher controls. Without it, visitors get the configured default preset (and the OS color-scheme CSS fallback).", "source": "layouts/partials/docs/preset-switcher.html:8" },
+    { "name": "seo.openGraph", "type": "bool", "default": "false", "since": null, "required": false, "description": "Emit Open Graph meta tags (`og:title/description/image/url`).", "source": "layouts/partials/head.html:139" },
+    { "name": "seo.twitterCards", "type": "bool", "default": "false", "since": null, "required": false, "description": "Emit Twitter card meta tags; card type upgrades to `summary_large_image` when images are set.", "source": "layouts/partials/head.html:158" },
+    { "name": "images", "type": "list of string (URLs/paths)", "default": "[]", "since": null, "required": false, "description": "Site-default social images (`og:image`/`twitter:image`); a page's own `images` front matter overrides per page.", "source": "layouts/partials/head.html:144" }
+  ],
+  "frontMatter": [
+    { "name": "title", "type": "string", "default": "filename-derived (Hugo)", "since": null, "required": false, "origin": "hugo", "description": "Page title; also the left/top navigation label unless `nav.title` is set.", "source": "Hugo core" },
+    { "name": "description", "type": "string", "default": "\"\"", "since": null, "required": false, "description": "Summary line used in cards, search results, and meta description/Open Graph.", "source": "layouts/partials/docs/page-meta.html:3" },
+    { "name": "weight", "type": "int", "default": "0 (Hugo)", "since": null, "required": false, "origin": "hugo", "description": "Ordering within the parent section/sidebar (ascending).", "source": "Hugo core" },
+    { "name": "date", "type": "datetime", "default": "none (Hugo)", "since": null, "required": false, "origin": "hugo", "description": "Publication date (Hugo-standard key listed for completeness).", "source": "Hugo core" },
+    { "name": "layout", "type": "string", "default": "none (Hugo)", "since": null, "required": false, "origin": "hugo", "description": "Template layout override (Hugo-standard; e.g. `layout = \"search\"` for the search page).", "source": "Hugo core" },
+    { "name": "nav.title", "type": "string", "default": "title", "since": null, "required": false, "description": "Sidebar/navigation label when it should differ from (or be shorter than) the page title.", "source": "layouts/partials/docs/helpers/nav-pages.html" },
+    { "name": "nav.hidden", "type": "bool", "default": "false", "since": null, "required": false, "description": "Exclude the page from sidebar navigation, browse pages, and the search index (the page still builds). A bare top-level `hidden = true` is NOT read — it must live inside the `nav` map.", "source": "layouts/partials/docs/helpers/nav-pages.html" },
+    { "name": "related", "type": "list of string (page paths)", "default": "[]", "since": null, "required": false, "description": "Pages rendered in the related-pages block (language-prefixed content paths).", "source": "layouts/partials/docs/related.html" },
+    { "name": "tags", "type": "list of string", "default": "[]", "since": null, "required": false, "description": "Page tags (requires the `tags` taxonomy to be declared in site config).", "source": "layouts/index.searchindex.json" },
+    { "name": "topics", "type": "list of string", "default": "[]", "since": null, "required": false, "description": "Topic taxonomy terms, used as a search filter dimension.", "source": "layouts/index.searchindex.json" },
+    { "name": "docType", "type": "string", "default": "\"\"", "since": null, "required": false, "description": "Documentation type label (`tutorial`, `how-to`, `reference`, …) shown on cards and in search.", "source": "layouts/partials/docs/page-meta.html:3" },
+    { "name": "since", "type": "string", "default": "none", "since": null, "required": false, "description": "Version/episode the page applies since; rendered as a lifecycle badge.", "source": "layouts/partials/docs/page-meta.html:4" },
+    { "name": "deprecated", "type": "string", "default": "none", "since": null, "required": false, "description": "Deprecation marker/version; any truthy value renders the warning lifecycle badge with this value.", "source": "layouts/partials/docs/helpers/lifecycle-badges.html" },
+    { "name": "removed", "type": "string", "default": "none", "since": null, "required": false, "description": "Removal marker/version; any truthy value renders the danger lifecycle badge with this value.", "source": "layouts/partials/docs/helpers/lifecycle-badges.html" },
+    { "name": "experimental", "type": "bool", "default": "false", "since": null, "required": false, "description": "Render the neutral \"Experimental\" lifecycle badge.", "source": "layouts/partials/docs/helpers/lifecycle-badges.html" },
+    { "name": "translationStatus", "type": "string", "default": "none", "since": null, "required": false, "description": "Translation state shown in the translation warning (for example `machine` or `incomplete`).", "source": "layouts/partials/docs/translation-warning.html:2" },
+    { "name": "toc", "type": "bool", "default": "docs.rightToc", "since": null, "required": false, "description": "Per-page table-of-contents override; `rightToc` front matter is also honored and takes precedence.", "source": "layouts/partials/docs/toc.html:5" },
+    { "name": "rightToc", "type": "bool", "default": "docs.rightToc", "since": null, "required": false, "description": "Per-page table-of-contents override (checked before `toc`).", "source": "layouts/partials/docs/toc.html:3" },
+    { "name": "images", "type": "list of string", "default": "site `images` param", "since": null, "required": false, "description": "Per-page social images overriding the site-level `images` param.", "source": "layouts/partials/head.html:144" }
+  ],
+  "dataFiles": [
+    {
+      "name": "docs_versions",
+      "file": "data/docs_versions.yaml",
+      "description": "Version declarations overriding the derived version model (sections scanned from the content tree). Every field is optional: with no file, versions are derived entirely from folder names (`latest`/`current` or semver dirs) and `current` is `latest` when present, else the highest semver section.",
+      "fields": [
+        { "name": "current", "type": "string", "required": false, "description": "Override for the live version slug. Honored only when it matches the derived current; on divergence the theme warns and derivation wins.", "source": "layouts/partials/docs/helpers/versions.html:95" },
+        { "name": "versions[].id", "type": "string", "required": true, "description": "Version slug; must match the folder name under the docs root in every language that has the tree.", "source": "layouts/partials/docs/helpers/versions.html:72" },
+        { "name": "versions[].label", "type": "string", "required": false, "description": "Display label in the version switcher (defaults to the id).", "source": "layouts/partials/docs/helpers/versions.html:72" },
+        { "name": "versions[].weight", "type": "int", "required": false, "description": "Switcher ordering (higher first); derived from the semver id when absent.", "source": "layouts/partials/docs/helpers/versions.html:72" },
+        { "name": "versions[].archived", "type": "bool", "required": false, "description": "Marks the version archived (also forced beyond `docs.versions.keepLive` by derivation).", "source": "layouts/partials/docs/helpers/versions.html:72" }
+      ]
+    },
+    {
+      "name": "docs_nav",
+      "file": "data/docs_nav.yaml",
+      "description": "Manual sidebar navigation (only read when `docs.nav.mode = \"manual\"`). Per-version trees use `data/docs_nav_<versionId>.yaml` (e.g. `docs_nav_v1.0.yaml`); other versions keep the base file.",
+      "fields": [
+        { "name": "items[].title", "type": "string", "required": true, "description": "Navigation label.", "source": "layouts/partials/docs/manual-nav.html" },
+        { "name": "items[].page", "type": "string (content path)", "required": false, "description": "Internal page path (language-prefixed, e.g. `/en/docs/latest/`).", "source": "layouts/partials/docs/manual-nav.html" },
+        { "name": "items[].url", "type": "string (URL)", "required": false, "description": "External target for off-site entries.", "source": "layouts/partials/docs/manual-nav.html" },
+        { "name": "items[].external", "type": "bool", "required": false, "description": "Marks the entry external (icon/new-context rendering).", "source": "layouts/partials/docs/manual-nav.html" },
+        { "name": "items[].children", "type": "list (recursive items)", "required": false, "description": "Nested navigation entries, same shape as `items[]`.", "source": "layouts/partials/docs/manual-nav.html" }
+      ]
+    },
+    {
+      "name": "docs_presets",
+      "file": "data/docs_presets.yaml",
+      "description": "Color preset definitions. The theme ships seven presets in this file; a site file with the same path merges/overrides by preset id, and inline `docs.theme.presets` config entries join the same registry.",
+      "fields": [
+        { "name": "presets[].id", "type": "string", "required": true, "description": "Unique lowercase-hyphenated preset identifier referenced by `docs.theme.preset`.", "source": "data/docs_presets.yaml header" },
+        { "name": "presets[].label", "type": "string", "required": true, "description": "Human-readable preset name shown in the switcher.", "source": "data/docs_presets.yaml header" },
+        { "name": "presets[].description", "type": "string", "required": false, "description": "Short switcher description.", "source": "data/docs_presets.yaml header" },
+        { "name": "presets[].mode", "type": "string ∈ {light, dark}", "required": true, "description": "Selects the syntax-highlighting palette family.", "source": "data/docs_presets.yaml header" },
+        { "name": "presets[].colors", "type": "map (7 keys, all required)", "required": true, "description": "Base tokens: `bg`, `surface`, `surface2`, `text`, `muted`, `border`, `accent` (hex).", "source": "data/docs_presets.yaml header" },
+        { "name": "presets[].callouts", "type": "map (8 keys)", "required": false, "description": "Semantic callout colors (`note`, `tip`, `info`, `warning`, `danger`, `success`, `deprecated`, `experimental`); derived from accent when absent.", "source": "data/docs_presets.yaml header" },
+        { "name": "presets[].badges", "type": "map (4 keys)", "required": false, "description": "Badge colors (`info`, `warning`, `success`, `danger`); derived when absent.", "source": "data/docs_presets.yaml header" }
+      ]
+    },
+    {
+      "name": "scenes/<id>",
+      "file": "data/scenes/<id>.yaml",
+      "description": "Asset manifest for a `scene` shortcode's `assets` parameter: a flat map of safe names to site-relative asset paths, fingerprinted at build time and exposed to the scene module as `ctx.assets`.",
+      "fields": [
+        { "name": "<name>", "type": "string (asset path)", "required": false, "description": "Safe name matching `^[a-z][a-z0-9_-]*$` mapping to a site-relative asset path; unknown names fail the build.", "source": "layouts/partials/docs/helpers/scene-assets.html" }
+      ]
+    }
+  ],
+  "partials": [
+    { "name": "docs/custom-head.html", "path": "layouts/partials/docs/custom-head.html", "description": "Sanctioned extension hook for site <head> additions (analytics, extra CSS/JS). The only supported place for third-party resources.", "source": "layouts/partials/head.html" },
+    { "name": "docs/helpers/icon-svg.html", "path": "layouts/partials/docs/helpers/icon-svg.html", "description": "Generic glyph set for rail/header icons; override to add glyphs (unknown names fall back to a styled initial).", "source": "layouts/partials/docs/site-rail.html" },
+    { "name": "docs/helpers/social-icon.html", "path": "layouts/partials/docs/helpers/social-icon.html", "description": "Social brand icons (`github`, `x`, `bluesky`, `youtube`, `rss`); override to add brands.", "source": "layouts/partials/docs/site-footer.html" },
+    { "name": "docs/logo.html", "path": "layouts/partials/docs/logo.html", "description": "Brand/logo rendering (logo image or site-title wordmark).", "source": "layouts/partials/docs/sidebar.html" }
+  ]
+}
