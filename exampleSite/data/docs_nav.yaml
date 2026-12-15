@@ -2,6 +2,9 @@ items:
   - title: Home
     page: /en/docs/latest/
 
+  - title: Installation
+    page: /en/docs/latest/installation/
+
   - title: Getting Started
     page: /en/docs/latest/getting-started/
 

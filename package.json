@@ -17,7 +17,8 @@
     "verify:consumers": "node scripts/verify-consumers.mjs",
     "capture:images": "node scripts/capture-theme-images.mjs",
     "preflight:themes": "node scripts/preflight-themes-site.mjs",
-    "release:check": "node scripts/release-check.mjs"
+    "release:check": "node scripts/release-check.mjs",
+    "check:snippets": "node scripts/check-doc-snippets.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.4",
