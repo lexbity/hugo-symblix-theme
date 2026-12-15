@@ -10,3 +10,8 @@ exampleSite/assets/diagrams/
 exampleSite/assets/jsconfig.json
 test-results/
 tests/tests/
+# Consumer-fixture build artifacts (verify-consumers.mjs builds in temp
+# copies; these guard against accidental in-place runs).
+tests/fixtures/**/go.mod
+tests/fixtures/**/go.sum
+tests/fixtures/**/themes/

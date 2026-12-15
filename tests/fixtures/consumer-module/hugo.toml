@@ -1,0 +1,25 @@
+baseURL = "https://example.org/"
+title = "My Docs"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+
+[languages.en]
+label = "English"
+locale = "en-US"
+direction = "ltr"
+weight = 1
+contentDir = "content/en"
+
+[taxonomies]
+tag = "tags"
+
+[params.docs]
+root = "docs"
+rightToc = true
+
+[outputs]
+home = ["HTML", "RSS", "SearchIndex"]
+
+[module]
+  [[module.imports]]
+    path = "github.com/lexbity/hugo-symblix-theme"

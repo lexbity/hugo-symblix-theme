@@ -8,3 +8,11 @@ baseName = "search-index"
 mediaType = "application/json"
 isPlainText = true
 notUgly = true
+
+# Hugo version contract for this module. Feeds the minimum-version warning
+# shown to downstream sites and the "Minimum Hugo Version" field on the
+# themes.gohugo.io listing. MUST match the CI floor (.github/workflows/ci.yml).
+[module]
+  [module.hugoVersion]
+    extended = true
+    min = "0.166.0"

@@ -10,10 +10,14 @@
     "check": "npm run diagrams && hugo --source exampleSite --theme hugo-theme-symblix --panicOnWarning --cleanDestinationDir",
     "build:css": "tailwindcss -i assets/css/input.css -o assets/css/compiled/theme.css --minify",
     "test": "playwright test",
-    "test:install": "playwright install --with-deps chromium",
+    "test:install": "playwright install --with-deps chromium firefox webkit",
     "screenshots": "playwright test tests/screenshots.spec.ts",
     "lint:motion": "eslint assets/js/motion.js assets/js/motion exampleSite/assets/js/scenes",
-    "test:motion:unit": "node tests/unit/motion-scheduler.test.mjs && node tests/unit/motion-scope.test.mjs"
+    "test:motion:unit": "node tests/unit/motion-scheduler.test.mjs && node tests/unit/motion-scope.test.mjs",
+    "verify:consumers": "node scripts/verify-consumers.mjs",
+    "capture:images": "node scripts/capture-theme-images.mjs",
+    "preflight:themes": "node scripts/preflight-themes-site.mjs",
+    "release:check": "node scripts/release-check.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.4",
