@@ -6,9 +6,10 @@ on:
 
 jobs:
   test:
-    # Pinned: Playwright 1.60 does not support ubuntu-26.04 (current
-    # ubuntu-latest); 24.04 is its supported target and is reproducible.
-    runs-on: ubuntu-24.04
+    # Pinned to 26.04 (current ubuntu-latest) rather than chasing the
+    # moving label; Playwright >= 1.61 supports ubuntu26.04-x64
+    # (microsoft/playwright#41025) — this repo pins @playwright/test ^1.66.0.
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
