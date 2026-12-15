@@ -5,6 +5,8 @@ docType = "how-to"
 weight = 65
 +++
 
+*Parameter tables for the shortcodes on this page: [method](/en/docs/latest/components/shortcode-reference/#method) · [methods](/en/docs/latest/components/shortcode-reference/#methods).*
+
 {{< hero eyebrow="Implementation paths" title="Methods" subtitle="Use methods to present alternate ways to complete the same task without hiding content behind JavaScript." headingLevel="2" primaryHref="/en/docs/latest/components/" primaryLabel="Back to components" secondaryHref="/en/docs/latest/components/code-groups/" secondaryLabel="See code groups" >}}
 {{< /hero >}}
 

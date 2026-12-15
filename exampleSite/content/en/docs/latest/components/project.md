@@ -5,6 +5,8 @@ weight = 14
 related = ["/en/docs/latest/components/landing/", "/en/docs/latest/components/tabs/"]
 +++
 
+*Parameter tables for the shortcodes on this page: [release](/en/docs/latest/components/shortcode-reference/#release) · [install](/en/docs/latest/components/shortcode-reference/#install) · [install-method](/en/docs/latest/components/shortcode-reference/#install-method) · [download](/en/docs/latest/components/shortcode-reference/#download) · [downloads](/en/docs/latest/components/shortcode-reference/#downloads).*
+
 {{< hero eyebrow="Project front page" title="Install, download, release" subtitle="Compose a software project landing page: a release badge, install commands, and binary downloads — all complete without JavaScript." headingLevel="2" primaryHref="/en/docs/latest/components/" primaryLabel="Back to components" secondaryHref="/en/docs/latest/components/landing/" secondaryLabel="See landing components" >}}
 {{< /hero >}}
 

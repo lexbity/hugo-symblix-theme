@@ -5,6 +5,8 @@ docType = "reference"
 weight = 55
 +++
 
+*Parameter tables for the shortcodes on this page: [param](/en/docs/latest/components/shortcode-reference/#param) · [config-option](/en/docs/latest/components/shortcode-reference/#config-option) · [env-var](/en/docs/latest/components/shortcode-reference/#env-var) · [cli-command](/en/docs/latest/components/shortcode-reference/#cli-command) · [property](/en/docs/latest/components/shortcode-reference/#property) · [http-endpoint](/en/docs/latest/components/shortcode-reference/#http-endpoint) · [status-code](/en/docs/latest/components/shortcode-reference/#status-code) · [badge](/en/docs/latest/components/shortcode-reference/#badge).*
+
 {{< hero eyebrow="Reference components" title="Structured reference" subtitle="Replace raw tables with scannable, linkable reference items." headingLevel="2" primaryHref="/en/docs/latest/components/" primaryLabel="Back to components" secondaryHref="/en/docs/latest/technical-content/" secondaryLabel="See technical content" >}}
 {{< /hero >}}
 

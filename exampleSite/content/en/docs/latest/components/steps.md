@@ -4,6 +4,8 @@ description = "Ordered workflows for tutorials, setup, and migrations."
 weight = 13
 +++
 
+*Parameter tables for the shortcodes on this page: [steps](/en/docs/latest/components/shortcode-reference/#steps) · [step](/en/docs/latest/components/shortcode-reference/#step).*
+
 {{< steps start=1 >}}
 
 {{< step title="Create the site" status="Required" >}}

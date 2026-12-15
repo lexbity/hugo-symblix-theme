@@ -4,6 +4,8 @@ description = "Every row of the degradation matrix, live: deliberately broken sc
 weight = 19
 +++
 
+*Parameter tables for the shortcodes on this page: [scene](/en/docs/latest/components/shortcode-reference/#scene).*
+
 These mounts are intentionally broken. They exist to demonstrate, live, the
 degradation guarantees from [Scenes](/en/docs/latest/components/scenes/):
 a scene that misbehaves is that scene's problem — the page, its layout, and

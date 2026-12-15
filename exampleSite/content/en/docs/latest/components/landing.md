@@ -4,6 +4,8 @@ description = "Hero, feature, and CTA primitives for high-impact landing pages."
 weight = 14
 +++
 
+*Parameter tables for the shortcodes on this page: [hero](/en/docs/latest/components/shortcode-reference/#hero) · [hero-img](/en/docs/latest/components/shortcode-reference/#hero-img) · [cta](/en/docs/latest/components/shortcode-reference/#cta) · [feature](/en/docs/latest/components/shortcode-reference/#feature) · [feature-grid](/en/docs/latest/components/shortcode-reference/#feature-grid).*
+
 {{< hero eyebrow="Documentation landing" title="Build a stronger landing page" subtitle="Use a hero, feature grid, cards, and CTA blocks to turn documentation homepages into useful entry points." headingLevel="2" primaryHref="/en/docs/latest/getting-started/" primaryLabel="Start here" secondaryHref="/en/docs/latest/components/" secondaryLabel="See components" >}}
 {{< /hero >}}
 

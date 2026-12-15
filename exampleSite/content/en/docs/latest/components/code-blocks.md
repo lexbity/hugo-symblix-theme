@@ -7,6 +7,8 @@ tags = ["code", "render-hooks"]
 weight = 15
 +++
 
+*Parameter tables for the shortcodes on this page: [code](/en/docs/latest/components/shortcode-reference/#code).*
+
 The code block render hook keeps examples readable in static HTML and in print.
 
 ## Basic example

@@ -4,6 +4,8 @@ description = "Stacked tab panels that keep all content visible without JavaScri
 weight = 20
 +++
 
+*Parameter tables for the shortcodes on this page: [tabs](/en/docs/latest/components/shortcode-reference/#tabs) · [tab](/en/docs/latest/components/shortcode-reference/#tab).*
+
 Tabs are rendered as stacked panels so all content remains visible without JavaScript.
 
 {{< tabs >}}
