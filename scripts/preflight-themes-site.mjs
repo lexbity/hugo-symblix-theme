@@ -298,6 +298,11 @@ function main() {
     check("meta", fm.includes("license: MIT"), "meta.license is MIT");
     check(
       "meta",
+      fm.includes("name: Prestin Liu"),
+      "meta.author.name is Prestin Liu (OQ-1 aligned with LICENSE)",
+    );
+    check(
+      "meta",
       !fm.includes("hasn't been updated") && !fm.includes("blocked or non-existing"),
       "no themeWarnings attached (not old, no bad URLs)",
     );
