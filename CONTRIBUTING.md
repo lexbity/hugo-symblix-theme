@@ -62,3 +62,31 @@ bad release is superseded by a new patch release.
    `--baseURL https://symblix.lexbytes.org/`.
 6. Record the release in the launch record: tag time, listing expiry date
    (tag time + 540 days), and next-review date.
+
+### Launch record
+
+| Date (UTC) | Event |
+| --- | --- |
+| 2026-12-15 | `v0.1.0` tagged and released (first public snapshot). |
+| 2026-12-16 | `v0.1.1` tagged and released (publication documentation set + author alignment to Prestin Liu, OQ-1). Listing expiry for v0.1.1: **2028-06-07** (tag + 540d). Next release due by **2028-05-01** — re-tag at least annually, well before expiry (the builder drops themes 18 months after their last version). |
+| 2026-12-16 | Upstream submission: [gohugoio/hugoThemesSiteBuilder#875](https://github.com/gohugoio/hugoThemesSiteBuilder/pull/875) (`Add theme hugo-symblix-theme`, one `themes.txt` line). Local builder preflight green (25 assertions incl. author/tags/images). Netlify preview had **not** triggered as of writing (fork-PR previews need a maintainer trigger) — see the PR comment with preflight evidence. |
+| — | Live listing: <https://themes.gohugo.io/themes/hugo-symblix-theme/> — verify after upstream merge + the next 00:00 UTC rebuild: title *Symblix*, tags {dark mode, docs, multilingual}, min Hugo 0.166.0, real screenshot (not placeholder), Demo button → <https://symblix.lexbytes.org/>. Then record the live-verification date here. |
+
+Cadence: ship at least one patch release per year (docs-only counts) so the
+listing never approaches its 18-month expiry; the release-check/preflight
+gates in this repo are the whole checklist.
+
+#### Demo redeploy (manual)
+
+The demo does not auto-deploy on push. To redeploy from a tag:
+
+```bash
+git worktree add --detach /tmp/demo-src vX.Y.Z
+ln -s "$PWD/node_modules" /tmp/demo-src/node_modules   # or npm ci in the worktree
+cd /tmp/demo-src && npm run diagrams
+hugo --source exampleSite --theme hugo-theme-symblix \
+  --baseURL https://symblix.lexbytes.org/ \
+  --destination /tmp/symblix-demo --cleanDestinationDir --panicOnWarning
+# upload /tmp/symblix-demo via the maintainer's channel, then:
+curl -fsSI https://symblix.lexbytes.org/
+```
